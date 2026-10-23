@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from agent_tunix_rca.config import AgentConfig, LLMConfig, MCPConfig, SREGymConfig
-from agent_tunix_rca.rca_agent import RCAAgent, RCAState
+from sregym_rca_agent.config import AgentConfig, LLMConfig, MCPConfig, SREGymConfig
+from sregym_rca_agent.rca_agent import RCAAgent, RCAState
 
 
 @pytest.fixture

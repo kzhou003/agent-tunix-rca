@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_tunix_rca.config import AgentConfig, LLMConfig, MCPConfig, SREGymConfig, load_config
+from sregym_rca_agent.config import AgentConfig, LLMConfig, MCPConfig, SREGymConfig, load_config
 
 
 def test_sregym_config_defaults():

@@ -21,7 +21,7 @@ The agent has been refactored to support both synchronous and asynchronous execu
 
 **Example**:
 ```python
-from agent_tunix_rca.sregym_async_client import AsyncSREGymClient
+from sregym_rca_agent.sregym_async_client import AsyncSREGymClient
 
 async def fetch_data():
     client = AsyncSREGymClient(config.sregym)
@@ -43,7 +43,7 @@ async def fetch_data():
 
 **Example**:
 ```python
-from agent_tunix_rca.mcp_async_tools import AsyncMCPToolClient
+from sregym_rca_agent.mcp_async_tools import AsyncMCPToolClient
 
 async def gather_observations():
     tools = AsyncMCPToolClient()
@@ -91,15 +91,15 @@ async def gather_observations():
 **Usage**:
 ```python
 # Default (async)
-from agent_tunix_rca.main import main
+from sregym_rca_agent.main import main
 result = main()
 
 # Explicit sync
-from agent_tunix_rca.main import main_sync
+from sregym_rca_agent.main import main_sync
 result = main_sync()
 
 # Explicit async
-from agent_tunix_rca.main import main_async
+from sregym_rca_agent.main import main_async
 result = asyncio.run(main_async())
 ```
 
@@ -148,19 +148,19 @@ result = asyncio.run(main_async())
 #### Option 1: Use Default Async
 ```python
 # Old way (still works)
-from agent_tunix_rca.main import main_sync
+from sregym_rca_agent.main import main_sync
 main_sync()
 
 # New way (recommended)
-from agent_tunix_rca.main import main
+from sregym_rca_agent.main import main
 main()
 ```
 
 #### Option 2: Direct Usage
 ```python
 import asyncio
-from agent_tunix_rca.config import load_config
-from agent_tunix_rca.rca_async_agent import AsyncRCAAgent
+from sregym_rca_agent.config import load_config
+from sregym_rca_agent.rca_async_agent import AsyncRCAAgent
 
 async def run_agent():
     config = load_config()
@@ -176,8 +176,8 @@ result = asyncio.run(run_agent())
 #### Option 3: Keep Sync (Backward Compatible)
 ```python
 # Old sync code still works
-from agent_tunix_rca.config import load_config
-from agent_tunix_rca.rca_agent import RCAAgent
+from sregym_rca_agent.config import load_config
+from sregym_rca_agent.rca_agent import RCAAgent
 
 config = load_config()
 agent = RCAAgent(config)
@@ -262,8 +262,8 @@ uv run pytest tests/test_async_agent.py -v --tb=short -s
 
 ```python
 import pytest
-from agent_tunix_rca.config import load_config
-from agent_tunix_rca.rca_async_agent import AsyncRCAAgent
+from sregym_rca_agent.config import load_config
+from sregym_rca_agent.rca_async_agent import AsyncRCAAgent
 
 @pytest.mark.asyncio
 async def test_async_agent_initialization():

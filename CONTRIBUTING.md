@@ -38,7 +38,7 @@ make test
 uv run pytest tests/test_config.py -v
 
 # Run with coverage
-uv run pytest --cov=agent_tunix_rca
+uv run pytest --cov=sregym_rca_agent
 ```
 
 ### Commit Messages
@@ -84,7 +84,7 @@ test: Add integration tests for SREGym client
 ### Module Structure
 
 ```
-agent_tunix_rca/
+sregym_rca_agent/
 ├── __init__.py           # Package initialization
 ├── config.py             # Configuration management
 ├── sregym_client.py      # SREGym API client
@@ -105,7 +105,7 @@ tests/
 
 When adding a new module:
 
-1. Create the module in `agent_tunix_rca/`
+1. Create the module in `sregym_rca_agent/`
 2. Add type hints to all functions
 3. Include docstrings for public APIs
 4. Create corresponding test file in `tests/`
@@ -117,7 +117,7 @@ When adding a new module:
 
 ```python
 import pytest
-from agent_tunix_rca.module import MyClass
+from sregym_rca_agent.module import MyClass
 
 @pytest.fixture
 def my_fixture():
@@ -135,7 +135,7 @@ def test_functionality(my_fixture):
 Aim for >80% code coverage. Check coverage:
 
 ```bash
-uv run pytest --cov=agent_tunix_rca tests/
+uv run pytest --cov=sregym_rca_agent tests/
 ```
 
 ## Documentation

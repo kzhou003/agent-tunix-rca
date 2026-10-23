@@ -12,7 +12,7 @@ Get the RCA agent running in 5 minutes.
 
 ```bash
 # Clone and enter directory
-cd /home/kzhoulatte/Documents/agent-tunix-rca
+cd /home/kzhoulatte/Documents/sregym-rca-agent
 
 # Copy environment template
 cp .env.example .env
@@ -42,8 +42,8 @@ make run-simple
 
 Expected output:
 ```
-INFO:agent_tunix_rca.examples.simple_rca:Starting mock RCA example
-INFO:agent_tunix_rca.examples.simple_rca:Mock problem: test_pod_crash
+INFO:sregym_rca_agent.examples.simple_rca:Starting mock RCA example
+INFO:sregym_rca_agent.examples.simple_rca:Mock problem: test_pod_crash
 ...
 Mock RCA example completed successfully!
 ```
@@ -84,7 +84,7 @@ make clean
 
 ## Troubleshooting
 
-### "ModuleNotFoundError: No module named 'agent_tunix_rca'"
+### "ModuleNotFoundError: No module named 'sregym_rca_agent'"
 - Run `make dev-install` to ensure dependencies are installed
 - Check that you're in the correct directory
 
@@ -99,14 +99,14 @@ make clean
 ## Next Steps
 
 - Read [README.md](README.md) for full documentation
-- Check [examples/simple_rca.py](agent_tunix_rca/examples/simple_rca.py) for usage patterns
+- Check [examples/simple_rca.py](sregym_rca_agent/examples/simple_rca.py) for usage patterns
 - Review [CONTRIBUTING.md](CONTRIBUTING.md) to extend the agent
 
 ## Project Structure
 
 ```
-agent-tunix-rca/
-├── agent_tunix_rca/          # Main package
+sregym-rca-agent/
+├── sregym_rca_agent/          # Main package
 │   ├── config.py             # Configuration
 │   ├── sregym_client.py      # SREGym API client
 │   ├── mcp_tools.py          # MCP tools

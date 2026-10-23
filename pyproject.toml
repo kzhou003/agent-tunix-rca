@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agent-tunix-rca"
+name = "sregym-rca-agent"
 version = "0.1.0"
 description = "Root Cause Analysis Agent System for SREGym"
 requires-python = ">=3.10"

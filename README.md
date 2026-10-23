@@ -26,7 +26,7 @@ A minimal implementation of a root cause analysis (RCA) agent system that integr
 1. Clone the repository:
 ```bash
 git clone <repo-url>
-cd agent-tunix-rca
+cd sregym-rca-agent
 ```
 
 2. Install dependencies:
@@ -120,8 +120,8 @@ DEBUG=false
 ### Basic Usage
 
 ```python
-from agent_tunix_rca.config import load_config
-from agent_tunix_rca.rca_agent import RCAAgent
+from sregym_rca_agent.config import load_config
+from sregym_rca_agent.rca_agent import RCAAgent
 
 # Load configuration from environment
 config = load_config()
@@ -141,7 +141,7 @@ else:
 ### Direct State Management
 
 ```python
-from agent_tunix_rca.rca_agent import RCAState, RCAAgent
+from sregym_rca_agent.rca_agent import RCAState, RCAAgent
 
 # Create state manually
 state = RCAState(

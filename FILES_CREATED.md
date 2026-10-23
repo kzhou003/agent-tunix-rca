@@ -7,7 +7,7 @@
 
 ## Core Implementation (7 files)
 
-### `agent_tunix_rca/config.py` (126 lines)
+### `sregym_rca_agent/config.py` (126 lines)
 **Purpose**: Configuration management
 **Provides**:
 - `SREGymConfig` - SREGym connection settings
@@ -24,7 +24,7 @@
 
 ---
 
-### `agent_tunix_rca/sregym_client.py` (86 lines)
+### `sregym_rca_agent/sregym_client.py` (86 lines)
 **Purpose**: HTTP client for SREGym API
 **Methods**:
 - `get_status()` - Get current evaluation stage
@@ -41,7 +41,7 @@
 
 ---
 
-### `agent_tunix_rca/mcp_tools.py` (49 lines)
+### `sregym_rca_agent/mcp_tools.py` (49 lines)
 **Purpose**: Client for MCP (Model Context Protocol) tools
 **Methods**:
 - `run_kubectl()` - Execute kubectl commands
@@ -57,7 +57,7 @@
 
 ---
 
-### `agent_tunix_rca/rca_agent.py` (280 lines)
+### `sregym_rca_agent/rca_agent.py` (280 lines)
 **Purpose**: Core RCA agent orchestration
 **Classes**:
 - `RCAState` - Workflow state model
@@ -90,7 +90,7 @@
 
 ---
 
-### `agent_tunix_rca/main.py` (45 lines)
+### `sregym_rca_agent/main.py` (45 lines)
 **Purpose**: CLI entry point
 **Function**: `main()` - Execute agent
 **Features**:
@@ -101,13 +101,13 @@
 
 ---
 
-### `agent_tunix_rca/__init__.py` (2 lines)
+### `sregym_rca_agent/__init__.py` (2 lines)
 **Purpose**: Package initialization
 **Contents**: Version metadata
 
 ---
 
-### `agent_tunix_rca/examples/simple_rca.py` (96 lines)
+### `sregym_rca_agent/examples/simple_rca.py` (96 lines)
 **Purpose**: Mock RCA example (no SREGym required)
 **Functions**:
 - `mock_rca_example()` - Run example
@@ -327,8 +327,8 @@
 ## Directory Structure
 
 ```
-agent-tunix-rca/
-├── agent_tunix_rca/
+sregym-rca-agent/
+├── sregym_rca_agent/
 │   ├── __init__.py              Package initialization
 │   ├── config.py                Configuration management
 │   ├── sregym_client.py         SREGym API client
@@ -385,7 +385,7 @@ agent-tunix-rca/
 
 ### 1. Get Started
 ```bash
-cd /home/kzhoulatte/Documents/agent-tunix-rca
+cd /home/kzhoulatte/Documents/sregym-rca-agent
 make dev-install
 ```
 

@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from agent_tunix_rca.config import AgentConfig, LLMConfig, MCPConfig, SREGymConfig
-from agent_tunix_rca.rca_async_agent import AsyncRCAAgent, RCAState
+from sregym_rca_agent.config import AgentConfig, LLMConfig, MCPConfig, SREGymConfig
+from sregym_rca_agent.rca_async_agent import AsyncRCAAgent, RCAState
 
 
 @pytest.fixture
@@ -131,7 +131,7 @@ async def test_mitigation_state_update(test_config):
 @pytest.mark.asyncio
 async def test_async_client_initialization(test_config):
     """Test async client initialization"""
-    from agent_tunix_rca.sregym_async_client import AsyncSREGymClient
+    from sregym_rca_agent.sregym_async_client import AsyncSREGymClient
 
     client = AsyncSREGymClient(test_config.sregym)
     assert client is not None
@@ -142,7 +142,7 @@ async def test_async_client_initialization(test_config):
 @pytest.mark.asyncio
 async def test_async_mcp_client_initialization():
     """Test async MCP client initialization"""
-    from agent_tunix_rca.mcp_async_tools import AsyncMCPToolClient
+    from sregym_rca_agent.mcp_async_tools import AsyncMCPToolClient
 
     client = AsyncMCPToolClient(base_url="http://localhost:5000")
     assert client is not None

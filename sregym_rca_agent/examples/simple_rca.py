@@ -3,8 +3,8 @@
 import json
 import logging
 
-from agent_tunix_rca.config import AgentConfig, LLMConfig, MCPConfig, SREGymConfig
-from agent_tunix_rca.rca_agent import RCAAgent, RCAState
+from sregym_rca_agent.config import AgentConfig, LLMConfig, MCPConfig, SREGymConfig
+from sregym_rca_agent.rca_agent import RCAAgent, RCAState
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

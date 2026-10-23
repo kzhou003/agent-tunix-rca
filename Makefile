@@ -20,13 +20,13 @@ dev-install:
 	uv sync --all-extras
 
 run:
-	uv run python -m agent_tunix_rca.main
+	uv run python -m sregym_rca_agent.main
 
 run-sync:
-	uv run python -c "from agent_tunix_rca.main import main_sync; main_sync()"
+	uv run python -c "from sregym_rca_agent.main import main_sync; main_sync()"
 
 run-simple:
-	uv run python -m agent_tunix_rca.examples.simple_rca
+	uv run python -m sregym_rca_agent.examples.simple_rca
 
 test:
 	uv run pytest -v

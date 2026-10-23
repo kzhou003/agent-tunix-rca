@@ -4,8 +4,8 @@ import asyncio
 import json
 import logging
 
-from agent_tunix_rca.config import AgentConfig, LLMConfig, MCPConfig, SREGymConfig
-from agent_tunix_rca.rca_async_agent import AsyncRCAAgent, RCAState
+from sregym_rca_agent.config import AgentConfig, LLMConfig, MCPConfig, SREGymConfig
+from sregym_rca_agent.rca_async_agent import AsyncRCAAgent, RCAState
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
