@@ -1,6 +1,6 @@
 # Root Cause Analysis Agent for SREGym
 
-A minimal implementation of a root cause analysis (RCA) agent system that integrates with [SREGym](https://github.com/alibaba/SREGym) for automated diagnosis and mitigation of system failures.
+An intelligent root cause analysis (RCA) agent system that integrates with [SREGym](https://github.com/alibaba/SREGym) to automatically diagnose and mitigate system failures. This agent leverages Claude AI to analyze system observations and provide actionable solutions for Kubernetes environments.
 
 ## Features
 
@@ -13,6 +13,8 @@ A minimal implementation of a root cause analysis (RCA) agent system that integr
 - **Conversation History**: Maintains multi-turn conversations for contextual RCA
 
 ## Quick Start
+
+For a more detailed setup guide, see [QUICK_START.md](QUICK_START.md).
 
 ### Prerequisites
 
@@ -39,6 +41,7 @@ make dev-install
 cp .env.example .env
 # Edit .env and add your ANTHROPIC_API_KEY
 ```
+   Make sure to obtain your API key from the [Anthropic Console](https://console.anthropic.com/).
 
 ### Running the Agent
 
@@ -56,6 +59,8 @@ make run-simple
 ```
 
 ## Architecture
+
+For a detailed architecture overview, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ### Components
 
@@ -195,17 +200,17 @@ make clean               # Clean build artifacts
 
 ### Workflow
 
-```
-1. Agent queries SREGym for current problem
-2. Agent gathers observations via:
-   - kubectl commands for pod and event info
-   - Prometheus queries for metrics
+The agent follows this automated workflow:
+
+1. **Problem Discovery**: Agent queries SREGym for current problem details
+2. **Data Collection**: Agent gathers observations via:
+   - kubectl commands for pod and event information
+   - Prometheus queries for system metrics
    - Jaeger for distributed traces
-3. Claude analyzes observations
-4. Agent submits diagnosis to SREGym
-5. Agent generates and submits mitigation steps
-6. SREGym evaluates solution correctness
-```
+3. **Analysis**: Claude AI analyzes collected observations
+4. **Diagnosis**: Agent submits root cause diagnosis to SREGym
+5. **Mitigation**: Agent generates and submits remediation steps
+6. **Evaluation**: SREGym evaluates solution correctness
 
 ### Problem Types Supported
 
@@ -269,7 +274,11 @@ To customize the agent:
 
 ## Troubleshooting
 
-### SREGym Connection Issues
+### Common Issues
+
+#### SREGym Connection Problems
+If you're having trouble connecting to SREGym:
+
 ```bash
 # Verify SREGym is running
 curl http://localhost:8000/status
@@ -278,7 +287,9 @@ curl http://localhost:8000/status
 cat .env | grep SREGYM_API_URL
 ```
 
-### MCP Tool Access
+#### MCP Tool Access Issues
+To test if MCP tools are accessible:
+
 ```bash
 # Test kubectl access
 curl http://localhost:5000/kubectl_mcp_tools \
@@ -286,7 +297,9 @@ curl http://localhost:5000/kubectl_mcp_tools \
   -d '{"operation":"run","command":"get nodes"}'
 ```
 
-### Missing API Key
+#### Missing or Invalid API Key
+Ensure your Anthropic API key is properly configured:
+
 ```bash
 # Ensure API key is set
 echo $ANTHROPIC_API_KEY
@@ -297,7 +310,7 @@ ANTHROPIC_API_KEY=sk-ant-...
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines on how to contribute to this project.
 
 ## License
 
@@ -312,7 +325,14 @@ MIT License
 
 ## Support
 
-For issues and questions:
-1. Check the [Troubleshooting](#troubleshooting) section
-2. Review [SREGym documentation](https://github.com/alibaba/SREGym)
-3. Create an issue in the repository
+Need help? Here's how to get assistance:
+
+1. **Check the [Troubleshooting](#troubleshooting) section** for common issues and solutions
+2. **Review the [SREGym documentation](https://github.com/alibaba/SREGym)** for SREGym-specific questions
+3. **Browse existing issues** in this repository to see if your question has been answered
+4. **Create a new issue** in the repository if you can't find a solution
+
+When reporting issues, please include:
+- Your environment details (Python version, OS, etc.)
+- Error messages or logs
+- Steps to reproduce the problem
